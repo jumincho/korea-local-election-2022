@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="{{VERSION}}">
+<title>South Korea's 2022 local elections, in pixels</title>
+<meta name="description" content="An interactive pixel map of South Korea's 2018 and 2022 local elections and the 2022 presidential vote, province by province, with the analysis behind it.">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171d" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:title" content="South Korea's 2022 local elections, in pixels">
+<meta property="og:description" content="Who won each province in 2018, in the 2022 presidential election and in 2022, on one pixel map, with the margins, the swing and the exit poll.">
+<meta property="og:image" content="{{SITE_URL}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two pixel maps of South Korea's provinces: mostly blue in the 2018 local elections, mostly red in 2022.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v={{VERSION}}">
+<script type="module" src="app.js?v={{VERSION}}"></script>
+</head>
+<body>
+<a class="skip" id="skip" href="#stage">Skip to the map</a>
+
+<header class="top">
+  <a class="brand" href="./">
+    <svg class="mark" viewBox="0 0 13 13" width="26" height="26" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 0h5v1h-5zM2 1h2v1h-2zM9 1h2v1h-2zM1 2h1v1h-1zM11 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM6 6h2v1h-2zM12 6h1v1h-1zM0 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM11 9h1v1h-1zM1 10h1v1h-1zM11 10h1v1h-1zM2 11h2v1h-2zM9 11h2v1h-2zM4 12h5v1h-5z"/></svg>
+    <span>korea-local-election-2022</span>
+  </a>
+  <nav class="top-nav">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+    <a id="github" class="github" href="https://github.com/jumincho/korea-local-election-2022">Source on GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="intro">
+      <h1 id="h1">In four years, the map changed sides.</h1>
+      <p id="lede" class="lede"></p>
+    </div>
+
+    <ol id="steps" class="steps" aria-label="Election"></ol>
+
+    <div class="stage" id="stage" tabindex="-1">
+      <div id="map-frame" class="map-frame">
+        <canvas id="map" role="img" aria-label="Pixel map of South Korea's provinces"></canvas>
+      </div>
+      <ul id="key" class="key"></ul>
+    </div>
+
+    <div class="inspect">
+      <div id="readout" class="readout" aria-live="polite"></div>
+      <p id="how" class="how"></p>
+      <ul id="chips" class="chips" aria-label="Provinces"></ul>
+    </div>
+
+    <div class="controls">
+      <div class="mode" role="group" aria-label="Colour by">
+        <button type="button" data-mode="margin" aria-pressed="true">Margin</button>
+        <button type="button" data-mode="winner" aria-pressed="false">Winner</button>
+      </div>
+      <div id="legend" class="legend-box"></div>
+    </div>
+
+    <noscript><p class="noscript">This page draws its map and charts with JavaScript. The same analysis, with every figure, is in the <a href="https://github.com/jumincho/korea-local-election-2022">README on GitHub</a>.</p></noscript>
+  </section>
+
+  <section class="chapter" aria-labelledby="margins-title">
+    <div class="copy">
+      <h2 id="margins-title"></h2>
+      <p id="margins-text"></p>
+    </div>
+    <div id="chart-margins" class="chart"></div>
+  </section>
+
+  <section class="chapter" aria-labelledby="swing-title">
+    <div class="copy">
+      <h2 id="swing-title"></h2>
+      <p id="swing-text"></p>
+      <p id="swing-note" class="note"></p>
+    </div>
+    <div id="chart-swing" class="chart"></div>
+  </section>
+
+  <section class="chapter" aria-labelledby="pres-title">
+    <div class="copy">
+      <h2 id="pres-title"></h2>
+      <p id="pres-text"></p>
+    </div>
+    <div class="chart-wrap">
+      <div id="chart-pres" class="chart"></div>
+      <p id="pres-readout" class="chart-readout" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="exit-title">
+    <div class="copy">
+      <h2 id="exit-title"></h2>
+      <p id="exit-text"></p>
+      <p id="exit-caveat" class="note"></p>
+    </div>
+    <div id="chart-exit" class="chart"></div>
+  </section>
+
+  <section class="chapter" aria-labelledby="officials-title">
+    <div class="copy">
+      <h2 id="officials-title"></h2>
+      <p id="officials-text"></p>
+    </div>
+    <div id="chart-officials" class="chart"></div>
+  </section>
+
+  <section class="chapter made" aria-labelledby="made-title">
+    <div class="copy">
+      <h2 id="made-title"></h2>
+      <p id="made-text"></p>
+    </div>
+    <ul class="links">
+      <li><a id="link-repo" href="https://github.com/jumincho/korea-local-election-2022"></a></li>
+      <li><a id="link-data" href="https://github.com/jumincho/korea-local-election-2022/blob/main/data/README.md"></a></li>
+      <li><a id="link-method" href="https://github.com/jumincho/korea-local-election-2022#methods"></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="footer-text"></p>
+  <p class="copyright">&copy; 2022 jumincho</p>
+</footer>
+</body>
+</html>

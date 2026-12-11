@@ -12,3 +12,7 @@ Rplots.pdf
 # OS
 .DS_Store
 Thumbs.db
+
+# Demo page build output (see site/ and .github/workflows/pages.yml)
+_site/
+node_modules/
