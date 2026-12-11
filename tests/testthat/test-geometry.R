@@ -33,7 +33,7 @@ test_that("boundaries are valid, non-overlapping polygons in WGS 84", {
     area <- as.numeric(sf::st_area(projected))
     overlap_m2 <- sum(area) - as.numeric(sf::st_area(sf::st_union(projected)))
     expect_lt(overlap_m2, 1)
-    # The source covers about 100,000 km2; simplification changes that by < 0.1 %.
+    # The source covers about 100,000 km2, and simplification changes that by < 0.1 %.
     expect_equal(sum(area) / 1e6, 100058, tolerance = 0.001)
   })
 })

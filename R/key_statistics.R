@@ -2,7 +2,7 @@
 #
 # key_statistics() collects one section per finding, in README order, with
 # ids of the form `<section>.<detail>`. scripts/make_figures.R writes the
-# result to results/key_statistics.csv; CI and
+# result to results/key_statistics.csv. CI and
 # tests/testthat/test-key-statistics.R check that the committed file is up to
 # date, so a changed number shows up in review.
 
@@ -10,7 +10,7 @@
 #'
 #' @param d The list returned by [load_election_data()].
 #' @return `statistic` (id), `value` (rounded to three decimals), `unit` and
-#'   `detail` (the provinces or groups concerned, or a note; may be empty).
+#'   `detail` (the provinces or groups concerned, or a note, possibly empty).
 key_statistics <- function(d) {
   dplyr::bind_rows(
     governor_race_statistics(d),
@@ -30,7 +30,7 @@ write_key_statistics <- function(statistics,
   invisible(path)
 }
 
-# Rows of the key statistics table; every argument may be a vector.
+# Rows of the key statistics table. Every argument may be a vector.
 stat_rows <- function(statistic, value, unit, detail = "") {
   dplyr::tibble(statistic = statistic, value = round(value, 3), unit = unit, detail = detail)
 }

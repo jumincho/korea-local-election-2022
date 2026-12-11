@@ -93,7 +93,7 @@ party_ids <- function(names_ko, lookups) {
   recode_strict(names_ko, lookups$parties$name_ko, lookups$parties$party_id, "party")
 }
 
-# One row per election, province and party; every election must cover all
+# One row per election, province and party. Every election must cover all
 # provinces.
 tidy_vote_share <- function(files, lookups) {
   tables <- lapply(names(files), function(election) {

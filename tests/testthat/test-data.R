@@ -35,7 +35,7 @@ test_that("the races that do not add up are exactly those documented in data/REA
   expect_setequal(local$race[local$vote_share_pct < 99.9], c("local_2018 44", "local_2022 11"))
 })
 
-test_that("governor races: DPK 14, LKP 2, independent 1 in 2018; PPP 12, DPK 5 in 2022", {
+test_that("governor races: DPK 14, LKP 2, independent 1 in 2018, PPP 12, DPK 5 in 2022", {
   winners <- province_winners(d$vote_share)
   won <- function(election) {
     n <- count_winners(winners[winners$election == election, ])

@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 # Regenerate every figure in figures/ and the key statistics quoted in the
 # README (results/key_statistics.csv), then print those statistics. The
-# figures are defined in R/figures.R and the statistics in R/key_statistics.R;
-# this script only runs them.
+# figures are defined in R/figures.R and the statistics in R/key_statistics.R,
+# and this script only runs them.
 #
 # Usage, from anywhere inside the repository:
 #   Rscript scripts/make_figures.R        # or: make figures

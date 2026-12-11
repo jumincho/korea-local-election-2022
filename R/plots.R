@@ -1,6 +1,6 @@
 # Chart builders. Each takes tidy tables and analysis results and returns a
 # ggplot or patchwork object. The words around a chart (title, subtitle and
-# caption) come from the caller, the figure functions in R/figures.R; a
+# caption) come from the caller, the figure functions in R/figures.R. A
 # builder writes only the text inside the chart: axis titles, legends and
 # labels.
 
@@ -15,12 +15,12 @@ plot_winner_maps <- function(geometry, winners, parties, elections,
   w$bloc <- parties$bloc[match(w$winner, parties$party_id)]
   counts <- count_winners(w)
   counts$party <- parties$label[match(counts$winner, parties$party_id)]
-  # Panel titles such as "2022: PPP 12 · DPK 5".
+  # Panel titles such as "2022: PPP 12, DPK 5".
   panel <- vapply(races, function(id) {
     n <- counts[counts$election == id, ]
     sprintf(
       "%s: %s", election_year(id, elections),
-      paste(n$party, n$races, collapse = paste0(" ", GLYPH$dot, " "))
+      paste(n$party, n$races, collapse = ", ")
     )
   }, character(1))
   map <- dplyr::inner_join(geometry, w, by = "province_code")
