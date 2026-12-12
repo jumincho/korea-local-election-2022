@@ -1,6 +1,9 @@
 /* South Korea's 2022 local elections, in pixels.
-   Cool paper, ink, and the parties' own colours. Galmuri11 is a bitmap font
-   drawn on an 11 px grid, so it is set at 11, 22, 33 and 44 px. */
+   Cool paper, ink, and the parties' own colours. The pixels belong to the map,
+   where a mixed pattern shows a close race. Galmuri11, a bitmap font drawn on
+   an 11 px grid, labels only what sits with the map (the brand, the election
+   dates and the margin scale). Everything meant to be read is set in
+   Pretendard. */
 
 :root {
   --paper: #eef1f4;
@@ -75,7 +78,7 @@ button {
   padding: 8px 12px;
   background: var(--ink);
   color: var(--paper);
-  font: 700 11px/1.5 var(--pixel);
+  font: 600 14px/1.5 var(--text);
   z-index: 2;
 }
 
@@ -111,7 +114,7 @@ button {
   display: flex;
   align-items: center;
   gap: 20px;
-  font: 11px/1 var(--pixel);
+  font: 14px/1 var(--text);
 }
 
 .lang,
@@ -124,8 +127,8 @@ button {
 .mode button {
   border: 0;
   background: transparent;
-  padding: 7px 10px;
-  font: 11px/1 var(--pixel);
+  padding: 7px 11px;
+  font: 500 13px/1 var(--text);
   cursor: pointer;
 }
 
@@ -165,8 +168,8 @@ main {
 
 h1 {
   margin: 0 0 20px;
-  font: 700 33px/44px var(--pixel);
-  letter-spacing: 0;
+  font: 800 clamp(30px, 4vw, 42px)/1.2 var(--text);
+  letter-spacing: -0.02em;
   max-width: 14em;
   text-wrap: balance;
 }
@@ -348,7 +351,8 @@ h1 {
 }
 
 .readout-title {
-  font: 700 22px/33px var(--pixel);
+  font: 700 22px/1.4 var(--text);
+  letter-spacing: -0.01em;
 }
 
 .readout-sub {
@@ -386,7 +390,7 @@ h1 {
 .readout th {
   width: 1%;
   padding-right: 14px;
-  font: 11px/1 var(--pixel);
+  font: 13px/1 var(--text);
   color: var(--ink-2);
 }
 
@@ -430,7 +434,7 @@ h1 {
   padding: 6px 8px;
   border: 1px solid var(--line);
   background: transparent;
-  font: 11px/1 var(--pixel);
+  font: 13px/1 var(--text);
   cursor: pointer;
 }
 
@@ -460,7 +464,8 @@ h1 {
 
 .copy h2 {
   margin: 0 0 14px;
-  font: 700 22px/33px var(--pixel);
+  font: 800 26px/1.3 var(--text);
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -498,7 +503,8 @@ h1 {
 }
 
 .t {
-  font: 11px var(--pixel);
+  font: 12px var(--text);
+  font-variant-numeric: tabular-nums;
   fill: var(--ink);
 }
 

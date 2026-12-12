@@ -57,7 +57,7 @@ function coverage(rings, cell, cols, rows) {
       if (y1 === y2) continue;
       const lo = Math.min(y1, y2);
       const hi = Math.max(y1, y2);
-      // Sample rows sit at y = (k + 0.5) * step; an edge crosses those with lo <= y < hi.
+      // Sample rows sit at y = (k + 0.5) * step, and an edge crosses those with lo <= y < hi.
       const first = Math.max(0, Math.ceil(lo / step - 0.5));
       const last = Math.min(lines - 1, Math.ceil(hi / step - 0.5) - 1);
       for (let k = first; k <= last; k += 1) {
@@ -71,7 +71,7 @@ function coverage(rings, cell, cols, rows) {
     xs.sort((a, b) => a - b);
     const row = Math.floor(k / SUB);
     for (let i = 0; i + 1 < xs.length; i += 2) {
-      // Sample columns sit at x = (j + 0.5) * step; fill those with xa <= x < xb.
+      // Sample columns sit at x = (j + 0.5) * step. Fill those with xa <= x < xb.
       const from = Math.max(0, Math.ceil(xs[i] / step - 0.5));
       const to = Math.min(cols * SUB - 1, Math.ceil(xs[i + 1] / step - 0.5) - 1);
       for (let j = from; j <= to; j += 1) {

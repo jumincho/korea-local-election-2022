@@ -1,5 +1,6 @@
-// The page's charts, drawn as SVG at the width of their container. Every
-// mark is square-cornered and aligned to whole pixels, to match the map.
+// The page's charts, drawn as SVG at the width of their container. Marks are
+// plain and square-cornered so that the values read exactly. The pixel style
+// stays with the map, where it carries the margin.
 
 import { fixed, signed } from "./format.js";
 
@@ -34,16 +35,12 @@ const BLOC_COLOUR = (model, bloc) => {
   return model.parties[id].colour;
 };
 
-// Split a bar from a to b (in pixels) into blocks every `step` pixels, with a
-// one-pixel gap between blocks, so that bars read as rows of pixels.
-function blocks(group, a, b, y, h, step, fill) {
+// A solid bar from a to b (in pixels).
+function bar(group, a, b, y, h, fill) {
   const lo = Math.min(a, b);
-  const hi = Math.max(a, b);
-  for (let x = lo; x < hi - 0.01; x += step) {
-    const w = Math.min(step, hi - x) - (x + step < hi ? 1 : 0);
-    if (w <= 0) continue;
-    group.append(el("rect", { x: x.toFixed(2), y, width: w.toFixed(2), height: h, fill }));
-  }
+  const w = Math.abs(b - a);
+  if (w <= 0) return;
+  group.append(el("rect", { x: lo.toFixed(2), y, width: w.toFixed(2), height: h, fill }));
 }
 
 // 1. PPP lead over DPK in each June 2022 race, ranked.
@@ -60,7 +57,6 @@ export function renderMargins(box, model, t) {
   const half = (plotR - plotL) / 2;
   const max = 70;
   const x = (v) => centre + (v / max) * half;
-  const step = (5 / max) * half;
   const height = top + rows.length * rowH + 22;
   const root = svg(width, height, t.marginsTitle);
   const cons = model.parties.ppp.colour;
@@ -84,7 +80,7 @@ export function renderMargins(box, model, t) {
     const y = top + k * rowH;
     const row = el("g", { class: "row" }, [title(`${t.province(code)}: ${margin > 0 ? t.pppAhead : t.dpkAhead} ${fixed(Math.abs(margin), 2)}`)]);
     row.append(el("text", { x: 0, y: y + 15, class: "t" }, t.province(code)));
-    blocks(row, x(0), x(margin), y + 4, 13, step, margin > 0 ? cons : dem);
+    bar(row, x(0), x(margin), y + 4, 13, margin > 0 ? cons : dem);
     const end = x(margin);
     row.append(el("text", {
       x: margin > 0 ? end + 5 : end - 5, y: y + 15, "text-anchor": margin > 0 ? "start" : "end", class: "t muted",
@@ -231,7 +227,6 @@ export function renderExitPoll(box, model, t) {
     const top = 30;
     const barL = ageW + valueW;
     const barR = panelW - turnoutW - valueW;
-    const step = (barR - barL) / 20;
     const bx = (v) => barL + (v / 100) * (barR - barL);
     const height = top + groups.length * rowH + 4;
     const root = svg(panelW, height, t.sexes[sex]);
@@ -252,8 +247,8 @@ export function renderExitPoll(box, model, t) {
       )]);
       row.append(el("text", { x: 0, y: y + 13, class: "t" }, t.age(g.age)));
       row.append(el("rect", { x: barL, y: y + 2, width: barR - barL, height: 14, class: "track" }));
-      blocks(row, bx(0), bx(g.dpk), y + 2, 14, step, dem);
-      blocks(row, bx(100 - g.ppp), bx(100), y + 2, 14, step, cons);
+      bar(row, bx(0), bx(g.dpk), y + 2, 14, dem);
+      bar(row, bx(100 - g.ppp), bx(100), y + 2, 14, cons);
       row.append(
         el("text", { x: barL - 6, y: y + 13, "text-anchor": "end", class: "t" }, fixed(g.dpk)),
         el("text", { x: barR + 6, y: y + 13, class: "t" }, fixed(g.ppp)),

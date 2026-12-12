@@ -1,6 +1,6 @@
 # The figures in figures/, one function each. A figure function takes the
 # list returned by load_election_data(), runs the analysis the figure needs
-# and returns the finished plot, titles and captions included; numbers quoted
+# and returns the finished plot, titles and captions included. Numbers quoted
 # in a caption are computed from the data, never typed in. figure_index()
 # lists the figures with their file names and sizes, and write_figures() saves
 # them all (scripts/make_figures.R calls it).
