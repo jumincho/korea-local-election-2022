@@ -7,7 +7,7 @@ linters: linters_with_defaults(
     ),
     # R/ is sourced by scripts and tests rather than installed as a package, so
     # codetools cannot see functions defined in sibling files or the .data
-    # pronoun; the tests exercise every function instead.
+    # pronoun. The tests exercise every function instead.
     object_usage_linter = NULL
   )
 encoding: "UTF-8"

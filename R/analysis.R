@@ -1,5 +1,5 @@
 # Analysis helpers. They take the tidy tables from R/data.R and return tidy
-# data frames; nothing here reads files or draws.
+# data frames. Nothing here reads files or draws.
 
 #' The two blocs whose shares are compared across elections: the Democratic
 #' Party of Korea, and the Liberty Korea Party (2018) and its successor the
@@ -21,7 +21,7 @@ check_values <- function(values, allowed, what) {
 #'   `vote_share_pct` (one row per candidate's party).
 #' @return One row per election and province with `winner`, `winner_pct`,
 #'   `runner_up`, `runner_up_pct` and `margin_pp` (winner minus runner-up, in
-#'   percentage points; `NA` for an uncontested race).
+#'   percentage points, or `NA` for an uncontested race).
 province_winners <- function(vote_share) {
   winners <- vote_share |>
     dplyr::arrange(.data$election, .data$province_code, dplyr::desc(.data$vote_share_pct)) |>
@@ -51,7 +51,7 @@ count_winners <- function(winners) {
 
 #' Vote share of each bloc (sum over its parties) by election and province.
 #'
-#' A bloc that fielded no candidate in a race has no row; see [bloc_swing()]
+#' A bloc that fielded no candidate in a race has no row. See [bloc_swing()]
 #' for how that is handled.
 bloc_shares <- function(vote_share, parties) {
   check_values(vote_share$party_id, parties$party_id, "party_id")
@@ -64,7 +64,7 @@ bloc_shares <- function(vote_share, parties) {
 }
 
 # Share of `bloc` in `election` for every province, in the order of
-# `provinces`; NA where the bloc fielded no candidate.
+# `provinces`, and NA where the bloc fielded no candidate.
 bloc_share_by_province <- function(shares, provinces, election, bloc) {
   s <- shares[shares$election == election & shares$bloc == bloc, ]
   s$share_pct[match(provinces$province_code, s$province_code)]
@@ -119,7 +119,7 @@ bloc_margin <- function(vote_share, parties, provinces, election,
 #' Pearson correlation with a confidence interval, plus the least-squares line.
 #'
 #' Pairs with a missing value are dropped. With n = 17 provinces the interval
-#' is wide; every province counts once, whatever its population.
+#' is wide. Every province counts once, whatever its population.
 #'
 #' @return One row: `n`, `r`, `conf_low`, `conf_high`, `slope`, `intercept`.
 correlation_summary <- function(x, y, conf_level = 0.95) {

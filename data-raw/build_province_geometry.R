@@ -2,7 +2,7 @@
 # Build data/geo/provinces.geojson from the original province boundary file.
 #
 # Source: data-raw/shapefile/ctp_rvn.{shp,shx,dbf,prj}, 13 MB and 810k
-# vertices, kept byte for byte as committed in 2022; data-raw/README.md says
+# vertices, kept byte for byte as committed in 2022. data-raw/README.md says
 # what is known about where it came from.
 #
 # Usage, from the repository root:
@@ -15,7 +15,7 @@
 #   2. Clean the coverage. Neighbouring provinces were digitised separately and
 #      their shared borders criss-cross at centimetre scale, leaving thousands
 #      of sliver overlaps and gaps. All boundaries are noded into one planar
-#      arrangement; each face is labelled with the provinces containing it
+#      arrangement. Each face is labelled with the provinces containing it
 #      (exact, because no boundary crosses a face), and every sliver is given
 #      to the neighbour it shares the longest border with (an overlap only to a
 #      province that claims it). Uncovered faces of at least MIN_AREA_M2 are
@@ -27,7 +27,7 @@
 #      TOLERANCE_M metres) and the rings are reassembled from the arcs.
 #   5. Transform the arcs to WGS 84, round them to DECIMALS places (rounding
 #      per arc keeps shared borders identical), rebuild the polygons, check
-#      that they are valid and write RFC 7946 GeoJSON; the file is then read
+#      that they are valid and write RFC 7946 GeoJSON. The file is then read
 #      back and checked again.
 
 source(here::here("R", "data.R"))
@@ -116,7 +116,7 @@ face_adjacency <- function(faces) {
 }
 
 # Region growing: each unlabelled face (NA) joins the province label (> 0) it
-# shares the longest border with; faces claimed by several provinces may only
+# shares the longest border with. Faces claimed by several provinces may only
 # join one of them. Holes (label 0) never spread. Repeats until every
 # reachable face is labelled.
 grow_labels <- function(owner, members, adjacency) {
@@ -236,7 +236,7 @@ canonical_arc <- function(p) {
   list(arc = if (flip) rev(p) else p, reversed = flip)
 }
 
-# Cut every ring into arcs and store each distinct arc once; a border shared
+# Cut every ring into arcs and store each distinct arc once. A border shared
 # by two provinces becomes one arc referenced by both rings.
 split_into_arcs <- function(rings) {
   junction <- find_junctions(rings)
@@ -297,7 +297,7 @@ usable_ring <- function(m) {
 }
 
 # Rebuild every feature's polygons from the simplified arcs. A ring that
-# collapsed when rounded is dropped; if it is an outer ring, so are its holes.
+# collapsed when rounded is dropped. If it is an outer ring, so are its holes.
 assemble_polygons <- function(rings, split, arcs, n_features) {
   ring_xy <- lapply(split$ring_arcs, build_ring, arcs = arcs)
   ok <- vapply(ring_xy, usable_ring, logical(1))
@@ -395,7 +395,7 @@ main <- function() {
   print(summary, row.names = FALSE)
   change <- summary$area_output_km2 / summary$area_source_km2 - 1
   message(sprintf(
-    "total: %.0f -> %.0f km2 (largest change %+.2f%%, %s); %d -> %d vertices",
+    "total: %.0f -> %.0f km2 (largest change %+.2f%%, %s), %d -> %d vertices",
     sum(summary$area_source_km2), sum(summary$area_output_km2),
     100 * change[which.max(abs(change))], summary$province[which.max(abs(change))],
     sum(summary$vertices_source), sum(summary$vertices_output)

@@ -3,7 +3,7 @@
 #
 # Party colours come from data/parties.csv: DPK blue and LKP/PPP red are
 # recognisable party colours that also stay distinct under protanopia and
-# deuteranopia (checked with a CVD simulation, OKLab distance 21.6); every
+# deuteranopia (checked with a CVD simulation, OKLab distance 21.6). Every
 # other party, independents and "other" share one neutral grey.
 
 # Typographic characters. intToUtf8() marks its result as UTF-8 in every
@@ -11,7 +11,6 @@
 # would then render as garbage.
 GLYPH <- list(
   minus = intToUtf8(0x2212),
-  dot = intToUtf8(0x00b7),
   left = intToUtf8(0x2190),
   right = intToUtf8(0x2192)
 )

@@ -45,7 +45,7 @@ test_that("the caption note on the 2018 conservative shares comes from the data"
     conservative_2018_note(d),
     paste(
       "No LKP candidate stood in Gwangju or Jeonnam in 2018.",
-      "Jeju's 2018 race was won by an independent (51.72%); the LKP took 3.26%."
+      "Jeju's 2018 race was won by an independent (51.72%), and the LKP took 3.26%."
     )
   )
 })

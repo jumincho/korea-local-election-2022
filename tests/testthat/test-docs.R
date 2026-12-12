@@ -7,7 +7,7 @@ read_doc <- function(path) readLines(path, encoding = "UTF-8", warn = FALSE)
 # GitHub's anchor for each heading: the text without backticks, lowercased, with
 # every character that is not a letter, digit, mark, space, hyphen or underscore
 # removed (so Hangul, kana and CJK ideographs stay, and punctuation such as
-# "." or "・" goes), then spaces turned into hyphens. Lines inside fenced code
+# "." or "/" goes), then spaces turned into hyphens. Lines inside fenced code
 # blocks are not headings.
 heading_anchors <- function(lines) {
   in_code <- cumsum(grepl("^\\s*(```|~~~)", lines)) %% 2 == 1
@@ -106,7 +106,7 @@ test_that("the link checker notices broken links", {
 test_that("anchors of Hangul, CJK and kana headings follow GitHub's rules", {
   lines <- c(
     "# Title", "### 1. 시도별 당선 정당", "### 2. 2022 年的得票差距（图）",
-    "### 6. 性別・年齢層別の出口調査", "```sh", "# Not a heading", "```"
+    "### 6. 性別/年齢層別の出口調査", "```sh", "# Not a heading", "```"
   )
   expect_identical(
     heading_anchors(lines),

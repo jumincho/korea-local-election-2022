@@ -7,7 +7,7 @@ Description: Tidy, documented province-level results of South Korea's 7th
     (2018) and 8th (2022) nationwide local elections and the 20th
     presidential election (2022), simplified province boundaries, and the R
     code that validates the data and reproduces every figure and statistic in
-    the README. This is an analysis project, not an installable package; the
+    the README. This is an analysis project, not an installable package. The
     file declares its dependencies so that remotes::install_deps() can set up
     an environment.
 License: MIT + file LICENSE

@@ -9,7 +9,7 @@ Nothing else reads these files.
 | [`original/07_local_vote_share.csv`](original/07_local_vote_share.csv) | 7th local elections (2018): vote share of each candidate's party in the 17 metropolitan mayor and governor races | [`tidy_election_data.R`](tidy_election_data.R) |
 | [`original/08_local_vote_share.csv`](original/08_local_vote_share.csv) | 8th local elections (2022): the same | `tidy_election_data.R` |
 | [`original/20th_presidential_vote_share.csv`](original/20th_presidential_vote_share.csv) | 20th presidential election (2022): vote share of the three main candidates by province | `tidy_election_data.R` |
-| [`original/07_local_other_vote_share.csv`](original/07_local_other_vote_share.csv) | 2018: party shares of the municipal heads and the provincial and municipal councillors elected; shares of seats, despite the file name | `tidy_election_data.R` |
+| [`original/07_local_other_vote_share.csv`](original/07_local_other_vote_share.csv) | 2018: party shares of the municipal heads and the provincial and municipal councillors elected. These are shares of seats, despite the file name | `tidy_election_data.R` |
 | [`original/08_local_other_vote_share.csv`](original/08_local_other_vote_share.csv) | 2022: the same | `tidy_election_data.R` |
 | [`original/08_local_male_age_vote_share.csv`](original/08_local_male_age_vote_share.csv) | 2022 exit poll, men: DPK and PPP vote share and turnout by age group | `tidy_election_data.R` |
 | [`original/08_local_female_age_vote_share.csv`](original/08_local_female_age_vote_share.csv) | 2022 exit poll, women: the same | `tidy_election_data.R` |
@@ -49,4 +49,4 @@ Don't edit these files. Corrections belong in the scripts, where they can be
 reviewed, and known problems are documented in the
 [caveats](../data/README.md#caveats). [`MD5SUMS`](MD5SUMS) records the
 checksum of every file here. To confirm that none has changed, run
-`md5sum -c data-raw/MD5SUMS` from the repository root; `make test` checks too.
+`md5sum -c data-raw/MD5SUMS` from the repository root. `make test` checks too.

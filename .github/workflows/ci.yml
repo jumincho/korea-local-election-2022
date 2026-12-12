@@ -35,7 +35,7 @@ jobs:
             r-cran-here r-cran-testthat r-cran-lintr
 
       - name: Versions
-        run: Rscript -e 'sessionInfo(); sf::sf_extSoftVersion()'
+        run: Rscript -e 'sessionInfo()' -e 'sf::sf_extSoftVersion()'
 
       - name: Lint
         run: make lint
@@ -60,3 +60,23 @@ jobs:
           name: figures
           path: figures/*.png
           if-no-files-found: error
+
+  site:
+    name: Demo page
+    # Node comes with the runner image. The build has no dependencies.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Versions
+        run: node --version
+
+      - name: Test the page's numbers and text against the R results
+        run: make site-test
+
+      - name: Build the page
+        run: make site
+
+      - name: Check that docs/pixel-map.svg is up to date
+        run: git diff --exit-code -- docs/pixel-map.svg

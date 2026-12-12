@@ -1,6 +1,6 @@
 # The figures in figures/, one function each. A figure function takes the
 # list returned by load_election_data(), runs the analysis the figure needs
-# and returns the finished plot, titles and captions included; numbers quoted
+# and returns the finished plot, titles and captions included. Numbers quoted
 # in a caption are computed from the data, never typed in. figure_index()
 # lists the figures with their file names and sizes, and write_figures() saves
 # them all (scripts/make_figures.R calls it).
@@ -41,7 +41,7 @@ figure_winner_maps <- function(d) {
     d$geometry, province_winners(d$vote_share), d$parties, d$elections,
     races = c("local_2018", "local_2022"),
     title = "Winning party in each metropolitan mayor and governor race",
-    subtitle = "7th (2018) and 8th (2022) local elections; counts are races won",
+    subtitle = "7th (2018) and 8th (2022) local elections, with the number of races won",
     caption = SOURCE_NEC
   )
 }
@@ -68,8 +68,8 @@ figure_swing_2018_2022 <- function(d) {
     d$provinces, d$parties, years,
     title = sprintf("Governor vote share by province, %s and %s", years[1], years[2]),
     subtitle = paste(
-      "Labels give the change in percentage points;",
-      "provinces are sorted by the change in DPK share"
+      "Labels give the change in percentage points.",
+      "Provinces are sorted by the change in DPK share."
     ),
     caption = paste(conservative_2018_note(d), SOURCE_NEC, sep = "\n")
   )
@@ -139,7 +139,7 @@ share_scatter <- function(d, x_election, y_election, panels, x_title, y_title, t
   plot_share_scatter(
     pairs, bloc_correlations(pairs), d$provinces, d$parties, panels, x_title, y_title,
     title = title,
-    subtitle = "Each point is a province; line of best fit in colour, y = x in grey",
+    subtitle = "Each point is a province. Line of best fit in colour, y = x in grey.",
     caption = caption
   )
 }
@@ -160,7 +160,7 @@ conservative_2018_note <- function(d) {
       )
     },
     sprintf(
-      "%s's 2018 race was won by an independent (%.2f%%); the LKP took %.2f%%.",
+      "%s's 2018 race was won by an independent (%.2f%%), and the LKP took %.2f%%.",
       province_labels(won$province_code, d$provinces), won$winner_pct,
       lkp$vote_share_pct[match(won$province_code, lkp$province_code)]
     )

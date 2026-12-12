@@ -24,7 +24,7 @@ stop_data <- function(file, ...) {
 #' @param file File name relative to data/ (used in error messages).
 #' @param columns Named character vector: every column in file order, with its
 #'   readr type code ("c" character, "d" double, "D" date).
-#' @param path Where to read from; defaults to data/<file>.
+#' @param path Where to read from. Defaults to data/<file>.
 #' @return A plain tibble, without readr's `spec` and `problems` attributes.
 read_data_csv <- function(file, columns, path = data_path(file)) {
   header <- names(readr::read_csv(
