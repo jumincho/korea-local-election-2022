@@ -203,3 +203,7 @@ make preview     # 建置後在 http://localhost:8000 提供頁面
 ## 授權條款
 
 [MIT](LICENSE)，© 2022 jumincho。頁面使用 [Galmuri](https://github.com/quiple/galmuri) 及 [Pretendard](https://github.com/orioncactus/pretendard) 字型，兩者均採用 SIL Open Font License。
+
+## 鳴謝
+
+本項目 2026 年 12 月的重製（包括示範頁面和這些 README）由 Claude 在 Claude Duet 中完成，使用了 [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)。

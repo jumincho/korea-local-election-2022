@@ -311,3 +311,8 @@ make preview     # build, then serve the page on http://localhost:8000
 [Galmuri](https://github.com/quiple/galmuri) and
 [Pretendard](https://github.com/orioncactus/pretendard) fonts, both under the
 SIL Open Font License.
+
+## Credits
+
+The December 2026 remake of this project, including the demo page and these READMEs, was done
+by Claude in Claude Duet, using the [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer).

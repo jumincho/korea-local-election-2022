@@ -11,14 +11,19 @@ const $ = (selector) => document.querySelector(selector);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const version = document.querySelector('meta[name="build"]')?.content ?? "";
 
+// A language picked with the toggle is kept under this page's own key. The demos on this site
+// used to share the key "lang", which is no longer read, so every visitor starts in English once.
+const LANG_KEY = "korea-local-election-2022.language";
+
+// ?lang=ko or ?lang=en, then a language picked with the toggle, then English.
 function initialLanguage() {
   const asked = new URLSearchParams(location.search).get("lang");
   if (asked === "ko" || asked === "en") return asked;
   try {
-    const saved = localStorage.getItem("lang");
+    const saved = localStorage.getItem(LANG_KEY);
     if (saved === "ko" || saved === "en") return saved;
   } catch { /* storage can be unavailable */ }
-  return (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en";
+  return "en";
 }
 
 const state = {
@@ -332,7 +337,7 @@ function renderText() {
 
 function setLanguage(lang) {
   state.lang = lang;
-  try { localStorage.setItem("lang", lang); } catch { /* not saved */ }
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* not saved */ }
   t = texts(lang, model, f);
   renderText();
   renderCharts();

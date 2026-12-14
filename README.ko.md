@@ -299,3 +299,8 @@ make preview     # 빌드한 뒤 http://localhost:8000 에서 페이지를 띄�
 [Galmuri](https://github.com/quiple/galmuri)와
 [Pretendard](https://github.com/orioncactus/pretendard) 글꼴을 쓰며, 둘 다 SIL Open
 Font License를 따릅니다.
+
+## 크레딧
+
+이 프로젝트의 2026년 12월 리메이크는 데모 페이지와 README까지 포함해 Claude가 Claude Duet에서
+작업했으며, [Claude Duet promotional credit (December offer)](https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer)를 사용했습니다.
