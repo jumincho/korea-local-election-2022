@@ -1,0 +1,18 @@
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rapp.history
+Rplots.pdf
+
+# RStudio
+.Rproj.user/
+*.Rproj
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Demo page build output (see site/ and .github/workflows/pages.yml)
+_site/
+node_modules/
